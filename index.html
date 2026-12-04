@@ -1,15 +1,150 @@
+
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Je progresse en lecture</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#23364a;font-family:Verdana,Arial,sans-serif;line-height:1.6}header{background:linear-gradient(110deg,#dcebdd,#f6eedd);padding:36px 24px} .wrap{max-width:1100px;margin:auto}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:bold;color:#47775b}h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:12px 0}header p{max-width:850px;margin-bottom:0}main{padding:20px 24px 40px}h2{font-size:22px;margin:26px 0 16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.card{background:white;border:1px solid #dee4dc;border-top:6px solid #9dbda3;border-radius:16px;padding:22px;display:flex;flex-direction:column;box-shadow:0 3px 12px #23364a08}.card:nth-child(even){border-top-color:#e5c58a}.num{font-size:11px;letter-spacing:1.2px;font-weight:bold;color:#647565}h3{font-size:20px;line-height:1.4;margin:10px 0}.card p{font-size:15px;margin:0 0 20px;color:#46566a;flex:1}a{display:block;text-align:center;background:#37634b;color:white;text-decoration:none;padding:12px;border-radius:9px;font-weight:bold;font-size:14px}a:hover{background:#244c3d}a:focus-visible{outline:3px solid #b97835;outline-offset:4px}footer{text-align:center;color:#647565;font-size:13px;padding:0 20px 30px}@media(max-width:600px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-</style></head><body><header><div class="wrap"><div class="eyebrow">MON ESPACE DE LECTURE</div><h1>Je progresse en lecture</h1><p>Bienvenue Andréas ! Choisis une activité, entraîne-toi à lire et à écrire et avance à ton rythme.</p></div></header><main class="wrap" id="activities"></main><footer>Chaque entraînement me fait progresser.</footer><script>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Je progresse en lecture</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f3;color:#23364a;font-family:Verdana,Arial,sans-serif;line-height:1.6}
+header{background:linear-gradient(110deg,#dcebdd,#f6eedd);padding:36px 24px}
+.wrap{max-width:1100px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:2px;font-weight:bold;color:#47775b}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:12px 0}
+header p{max-width:850px;margin-bottom:0}
+main{padding:20px 24px 40px}
+h2{font-size:22px;margin:26px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:white;border:1px solid #dee4dc;border-top:6px solid #9dbda3;border-radius:16px;padding:22px;display:flex;flex-direction:column;box-shadow:0 3px 12px #23364a08}
+.card:nth-child(even){border-top-color:#e5c58a}
+.num{font-size:11px;letter-spacing:1.2px;font-weight:bold;color:#647565}
+h3{font-size:20px;line-height:1.4;margin:10px 0}
+.card p{font-size:15px;margin:0 0 20px;color:#46566a;flex:1}
+a{display:block;text-align:center;background:#37634b;color:white;text-decoration:none;padding:12px;border-radius:9px;font-weight:bold;font-size:14px}
+a:hover{background:#244c3d}
+a:focus-visible{outline:3px solid #b97835;outline-offset:4px}
+footer{text-align:center;color:#647565;font-size:13px;padding:0 20px 30px}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+header,main{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<div class="eyebrow">MON ESPACE DE LECTURE</div>
+<h1>Je progresse en lecture</h1>
+<p>Bienvenue Andréas ! Choisis une activité, entraîne-toi à lire et à écrire et avance à ton rythme.</p>
+</div>
+</header>
+
+<main class="wrap" id="activities"></main>
+
+<footer>Chaque entraînement me fait progresser.</footer>
+
+<script>
 // Pour ajouter une activité, ajouter une ligne dans la rubrique correspondante.
-const sections=[{title:'🔤 Lecture : je distingue b et d',activities:[
-['Le son b','Je lis des mots contenant la lettre b.','https://wordwall.net/play/124954/795/997?wwmethod=link'],
-['Le son d','Je lis des mots contenant la lettre d.','https://wordwall.net/play/124954/883/672?wwmethod=link'],
-['b ou d ? – Images','Je distingue b et d à l’aide des images.','https://wordwall.net/play/124955/624/355?wwmethod=link'],
-['b ou d ? – Mots','Je lis les mots sans confondre les deux lettres.','https://wordwall.net/play/124955/117/999?wwmethod=link']]},
-{title:'✏️ Écriture : je distingue b et d',activities:[
-['Je tape sur le mot qui contient « b »','Je repère la lettre b dans les mots.','https://wordwall.net/play/124956/527/494?wwmethod=link'],
-['J’écris les mots','Je m’entraîne à écrire les mots sans confondre b et d.','https://wordwall.net/play/124956/127/664?wwmethod=link']]}];
-let n=0;const root=document.getElementById('activities');function el(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}for(const section of sections){if(!section.activities.length)continue;const s=el('section');s.append(el('h2',section.title));const grid=el('div','','grid');for(const [title,description,url] of section.activities){const card=el('article','','card');card.append(el('div','ACTIVITÉ '+String(++n).padStart(2,'0'),'num'),el('h3',title),el('p',description));const a=el('a','Commencer l’activité ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Commencer : '+title+' (nouvel onglet)');card.append(a);grid.append(card)}s.append(grid);root.append(s)}
-</script></body></html>
+
+const sections=[
+
+{
+title:'🔤 Lecture : je travaille le son CH',
+activities:[
+['Le son CH – Activité 1',
+'Je m’entraîne à reconnaître le son CH.',
+'https://wordwall.net/play/59950/530/964?wwmethod=link'],
+
+['Le son CH – Activité 2',
+'Je poursuis mon entraînement avec le son CH.',
+'https://wordwall.net/play/125464/741/697?wwmethod=link'],
+
+['Le son CH – Activité 3',
+'Je continue à travailler le son CH.',
+'https://wordwall.net/play/61916/630/589?wwmethod=link'],
+
+['Le son CH – Activité 4',
+'Je consolide mes connaissances sur le son CH.',
+'https://wordwall.net/play/63742/679/811?wwmethod=link']
+]
+},
+
+{
+title:'🔤 Lecture : je distingue b et d',
+activities:[
+['Le son b',
+'Je lis des mots contenant la lettre b.',
+'https://wordwall.net/play/124954/795/997?wwmethod=link'],
+
+['Le son d',
+'Je lis des mots contenant la lettre d.',
+'https://wordwall.net/play/124954/883/672?wwmethod=link'],
+
+['b ou d ? – Images',
+'Je distingue b et d à l’aide des images.',
+'https://wordwall.net/play/124955/624/355?wwmethod=link'],
+
+['b ou d ? – Mots',
+'Je lis les mots sans confondre les deux lettres.',
+'https://wordwall.net/play/124955/117/999?wwmethod=link']
+]
+},
+
+{
+title:'✏️ Écriture : je distingue b et d',
+activities:[
+['Je tape sur le mot qui contient « b »',
+'Je repère la lettre b dans les mots.',
+'https://wordwall.net/play/124956/527/494?wwmethod=link'],
+
+['J’écris les mots',
+'Je m’entraîne à écrire les mots sans confondre b et d.',
+'https://wordwall.net/play/124956/127/664?wwmethod=link']
+]
+}
+
+];
+
+let n=0;
+const root=document.getElementById('activities');
+
+function el(tag,txt,cls){
+const e=document.createElement(tag);
+if(txt)e.textContent=txt;
+if(cls)e.className=cls;
+return e;
+}
+
+for(const section of sections){
+if(!section.activities.length)continue;
+const s=el('section');
+s.append(el('h2',section.title));
+const grid=el('div','','grid');
+
+for(const [title,description,url] of section.activities){
+const card=el('article','','card');
+
+card.append(
+el('div','ACTIVITÉ '+String(++n).padStart(2,'0'),'num'),
+el('h3',title),
+el('p',description)
+);
+
+const a=el('a','Commencer l’activité ↗');
+a.href=url;
+a.target='_blank';
+a.rel='noopener noreferrer';
+a.setAttribute('aria-label','Commencer : '+title+' (nouvel onglet)');
+
+card.append(a);
+grid.append(card);
+}
+
+s.append(grid);
+root.append(s);
+}
+</script>
+</body>
+</html>
